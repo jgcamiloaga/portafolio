@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import {
+  DEFAULT_LOCALE,
+  getDictionary,
+  type Locale,
+} from '../../../shared/i18n/index.ts';
+import { AstroProjectRepository } from '../infrastructure/AstroProjectRepository';
+import './projects.css';
+
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const projectsCopy = getDictionary(locale).projects;
+
+const projectRepository = new AstroProjectRepository();
+const projects = await projectRepository.findAll(locale);
+---
+
+<section id="projects" class="section fade-in-section" aria-labelledby="projects-title">
+  <div class="container">
+    <h2 id="projects-title" class="section-title scroll-animation from-bottom">
+      {projectsCopy.title}
+    </h2>
+    <div class="projects-grid">
+      {projects.map((project, index) => {
+        const delay = `delay-${(index % 4) + 1}`;
+        const repoAria = projectsCopy.repositoryAriaTemplate.replace(
+          '{title}',
+          project.title,
+        );
+
+        return (
+          <article class={`project-card scroll-animation from-left ${delay}`} data-project-id={project.order}>
+            <div class="project-tilt-container">
+              <div class="project-image-container">
+                <Image
+                  src={project.image}
+                  alt={project.alt}
+                  class="project-image"
+                  width={400}
+                  height={225}
+                  densities={[1, 1.5, 2]}
+                  format="webp"
+                  quality="mid"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-color-overlay"></div>
+              <div class="project-pattern"></div>
+              <div class="project-number">{String(index + 1).padStart(2, '0')}</div>
+              <div class="project-content">
+                <div class="project-title-container">
+                  <h3 class="project-title">{project.title}</h3>
+                </div>
+                <div class="project-description">
+                  {project.description}
+                </div>
+                <div class="project-links">
+                  <a
+                    href={project.repository}
+                    class="project-link"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={repoAria}
+                  >
+                    {projectsCopy.repositoryLabel}
+                  </a>
+                </div>
+              </div>
+              <div class="project-shine"></div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initializeProjectCards } from './projectCards.ts';
+
+  initializeProjectCards();
+</script>

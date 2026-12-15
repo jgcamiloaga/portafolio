@@ -1,0 +1,70 @@
+---
+import "./contact.css";
+import {
+  DEFAULT_LOCALE,
+  getDictionary,
+  type Locale,
+} from "../../../shared/i18n/index.ts";
+
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const contactCopy = getDictionary(locale).contact;
+---
+
+<section id="contact" class="section fade-in-section" aria-labelledby="contact-title">
+  <div class="container">
+    <h2 id="contact-title" class="section-title scroll-animation from-top">
+      {contactCopy.title}
+    </h2>
+    <form
+      id="contact-form"
+      class="contact-form scroll-animation from-bottom delay-1"
+      aria-label={contactCopy.formAriaLabel}
+      method="POST"
+      action={import.meta.env.PUBLIC_FORMSPREE_URL}
+      data-error-name={contactCopy.errors.nameRequired}
+      data-error-email={contactCopy.errors.emailInvalid}
+      data-error-message={contactCopy.errors.messageRequired}
+      data-error-invalid={contactCopy.errors.invalidForm}
+      data-error-send={contactCopy.errors.sendError}
+    >
+      <div class="form-group">
+        <input type="text" id="name" name="name" required autocomplete="name" />
+        <label for="name">{contactCopy.fields.name}</label>
+      </div>
+      <div class="form-group">
+        <input type="email" id="email" name="email" required autocomplete="email" />
+        <label for="email">{contactCopy.fields.email}</label>
+      </div>
+      <div class="form-group">
+        <textarea id="message" name="message" required autocomplete="off"></textarea>
+        <label for="message">{contactCopy.fields.message}</label>
+      </div>
+      <button type="submit" class="submit-button">{contactCopy.submitLabel}</button>
+    </form>
+
+    <!-- Modal de confirmación -->
+    <div id="modal-confirm" class="modal-confirm" aria-modal="true" role="dialog" aria-live="polite" aria-atomic="true" tabindex="-1" style="display:none;">
+      <div class="modal-content">
+        <span class="modal-close" id="modal-close" tabindex="0" aria-label={contactCopy.modal.closeAria}>&times;</span>
+        <h3>{contactCopy.modal.heading}</h3>
+        <p>{contactCopy.modal.body}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initializeContactForm } from "./contactForm.ts";
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      initializeContactForm();
+    });
+  } else {
+    initializeContactForm();
+  }
+</script>

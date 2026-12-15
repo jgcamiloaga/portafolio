@@ -1,0 +1,79 @@
+---
+import "../styles/navigation.css";
+import {
+  DEFAULT_LOCALE,
+  getDictionary,
+  getLocalePath,
+  type Locale,
+} from "../i18n/index.ts";
+
+export interface Props {
+  locale?: Locale;
+}
+
+interface NavItem {
+  href: string;
+  label: string;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const navCopy = getDictionary(locale).nav;
+
+const navItems: NavItem[] = [
+  { href: "#about", label: navCopy.items.about },
+  { href: "#experience", label: navCopy.items.experience },
+  { href: "#projects", label: navCopy.items.projects },
+  { href: "#education", label: navCopy.items.education },
+  { href: "#skills", label: navCopy.items.skills },
+  { href: "#contact", label: navCopy.items.contact },
+];
+---
+
+<header>
+  <nav class="nav" aria-label={navCopy.ariaLabel}>
+    <div class="nav-content">
+      <div class="nav-header">
+        <span class="logo">PORTA<br />FOLIO</span>
+      </div>
+      <div class="nav-links" id="nav-links">
+        {navItems.map((item) => (
+          <a href={item.href} class="nav-link">{item.label}</a>
+        ))}
+      </div>
+      <div class="nav-controls">
+        <div
+          class="lang-switcher"
+          role="group"
+          aria-label={navCopy.languageSwitcherAria}
+        >
+          <a
+            href={getLocalePath("es")}
+            hreflang="es"
+            class={`lang-link ${locale === "es" ? "active" : ""}`}
+            aria-current={locale === "es" ? "page" : undefined}
+          >
+            ES
+          </a>
+          <a
+            href={getLocalePath("en")}
+            hreflang="en"
+            class={`lang-link ${locale === "en" ? "active" : ""}`}
+            aria-current={locale === "en" ? "page" : undefined}
+          >
+            EN
+          </a>
+        </div>
+        <button
+          class="menu-toggle"
+          aria-label={navCopy.openMenuAria}
+          aria-expanded="false"
+          aria-controls="nav-links"
+          data-open-label={navCopy.openMenuAria}
+          data-close-label={navCopy.closeMenuAria}
+        >
+          <span class="hamburger"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>

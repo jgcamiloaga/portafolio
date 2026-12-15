@@ -1,0 +1,67 @@
+---
+import {
+  DEFAULT_LOCALE,
+  getDictionary,
+  getIntlLocale,
+  type Locale,
+} from '../../../shared/i18n/index.ts';
+import { AstroExperienceRepository } from '../infrastructure/AstroExperienceRepository';
+import './experience.css';
+
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const expCopy = getDictionary(locale).experience;
+const intlLocale = getIntlLocale(locale);
+
+const experienceRepository = new AstroExperienceRepository();
+const experiences = await experienceRepository.findAll(locale);
+---
+
+<section id="experience" class="section fade-in-section" aria-labelledby="experience-title">
+  <div class="container">
+    <h2 id="experience-title" class="section-title scroll-animation from-bottom">
+      {expCopy.title}
+    </h2>
+    <div class="experience-timeline">
+      {experiences.map((exp, index) => {
+        const isLeft = index % 2 === 0;
+
+        return (
+          <div class={`experience-item ${isLeft ? 'left' : 'right'} scroll-animation ${isLeft ? 'from-left' : 'from-right'} delay-${(index % 3) + 1}`}>
+            <div class="experience-marker"></div>
+            <div class="experience-content">
+              <div class="experience-header">
+                <p class="experience-dates">
+                  {exp.period.format(intlLocale, expCopy.presentLabel)}
+                </p>
+                <h3 class="experience-role">{exp.role}</h3>
+                <p class="experience-company">{exp.company}</p>
+              </div>
+              <div class="experience-description">
+                <p>{exp.description}</p>
+                {exp.skills.length > 0 && (
+                  <div class="experience-skills">
+                    <h4>{expCopy.skillsHeading}</h4>
+                    <div class="skills-tags">
+                      {exp.skills.map((skill) => (
+                        <span class="skill-tag">{skill}</span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {exp.body && (
+                  <div class="experience-details">
+                    {exp.renderedHtml ? <div set:html={exp.renderedHtml} /> : <p>{exp.body}</p>}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

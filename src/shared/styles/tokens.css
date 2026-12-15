@@ -1,0 +1,70 @@
+:root {
+  /* Colors */
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f9f9f9;
+  --color-surface-alt: #fafafa;
+  --color-surface-subtle: #f5f5f5;
+  --color-surface-hover: #f0f0f0;
+  --color-surface-active: #e8e8e8;
+
+  --color-ink: #000000;
+  --color-ink-strong: #111111;
+  --color-ink-secondary: #333333;
+  --color-ink-muted: #444444;
+  --color-ink-inverse: #ffffff;
+
+  --color-border: #000000;
+  --color-border-subtle: #eeeeee;
+  --color-border-muted: #dddddd;
+
+  /* Typography */
+  --font-mono: "Courier New", monospace;
+
+  /* Borders */
+  --border-width-thin: 2px;
+  --border-width-base: 3px;
+  --border-width-thick: 4px;
+  --border-width-heavy: 5px;
+
+  --border-thin: var(--border-width-thin) solid var(--color-border);
+  --border-base: var(--border-width-base) solid var(--color-border);
+  --border-thick: var(--border-width-thick) solid var(--color-border);
+  --border-heavy: var(--border-width-heavy) solid var(--color-border);
+
+  /* Brutalist Shadows */
+  --shadow-xs: 2px 2px 0 var(--color-ink);
+  --shadow-sm: 4px 4px 0 var(--color-ink);
+  --shadow-md: 8px 8px 0 var(--color-ink);
+  --shadow-lg: 12px 12px 0 var(--color-ink);
+
+  --shadow-soft-md: 8px 8px 0 rgba(0, 0, 0, 0.15);
+  --shadow-soft-lg: 8px 8px 0 rgba(0, 0, 0, 0.2);
+  --shadow-hero: 10px 10px 0 rgba(0, 0, 0, 0.8);
+  --shadow-card: 12px 12px 0 rgba(0, 0, 0, 0.2);
+
+  /* Layout & Spacing */
+  --container-max-width: 1200px;
+  --nav-height-mobile: 64px;
+  --section-padding-desktop: 6rem 2rem;
+  --section-padding-tablet: 5rem 2rem;
+  --section-padding-mobile: 3.5rem 1.25rem;
+  --section-padding-xs: 3rem 1rem;
+
+  /* Z-index */
+  --z-bg: 0;
+  --z-overlay: 1;
+  --z-content: 2;
+  --z-accent: 3;
+  --z-nav-overlay: 999;
+  --z-nav: 1000;
+  --z-nav-toggle: 1001;
+  --z-modal: 9999;
+
+  /* Motion */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-snappy: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}

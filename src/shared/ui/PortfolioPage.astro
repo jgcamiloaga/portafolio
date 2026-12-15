@@ -1,0 +1,38 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navigation from "./Navigation.astro";
+import Hero from "./Hero.astro";
+import About from "./About.astro";
+import Experience from "../../modules/experience/ui/Experience.astro";
+import Projects from "../../modules/projects/ui/Projects.astro";
+import Education from "../../modules/education/ui/Education.astro";
+import Skills from "../../modules/skills/ui/Skills.astro";
+import Contact from "../../modules/contact/ui/Contact.astro";
+import Footer from "./Footer.astro";
+import { getDictionary, type Locale } from "../i18n/index.ts";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<Layout locale={locale}>
+  <Navigation locale={locale} />
+
+  <main>
+    <Hero locale={locale} />
+    <About locale={locale} />
+    <Experience locale={locale} />
+    <Projects locale={locale} />
+    <Education locale={locale} />
+    <Skills locale={locale} />
+    <Contact locale={locale} />
+  </main>
+
+  <Footer locale={locale} />
+
+  <button class="scroll-top-button" aria-label={t.common.scrollToTopAria}>↑</button>
+</Layout>

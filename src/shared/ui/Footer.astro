@@ -1,0 +1,32 @@
+---
+import "../styles/footer.css";
+import {
+  DEFAULT_LOCALE,
+  getDictionary,
+  type Locale,
+} from "../i18n/index.ts";
+
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const footerCopy = getDictionary(locale).footer;
+---
+
+<footer class="footer">
+  <div class="container">
+    <p>
+      © {new Date().getFullYear()} - {footerCopy.madeBy}
+      <a
+        class="footer-link"
+        href="https://www.github.com/jgcamiloaga"
+        target="_blank"
+        rel="noopener"
+        aria-label={footerCopy.githubAria}
+      >
+        Johann Camiloaga
+      </a>
+    </p>
+  </div>
+</footer>

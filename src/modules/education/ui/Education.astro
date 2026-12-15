@@ -1,0 +1,43 @@
+---
+import {
+  DEFAULT_LOCALE,
+  getDictionary,
+  type Locale,
+} from "../../../shared/i18n/index.ts";
+import { StaticEducationRepository } from "../infrastructure/StaticEducationRepository.ts";
+import "./education.css";
+
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const educationCopy = getDictionary(locale).education;
+
+const educationRepository = new StaticEducationRepository();
+const education = educationRepository.findAll(locale);
+---
+
+<section id="education" class="section fade-in-section" aria-labelledby="education-title">
+  <div class="container">
+    <h2 id="education-title" class="section-title scroll-animation from-top">
+      {educationCopy.title}
+    </h2>
+    <div class="education-grid">
+      {education.map((item) => (
+        <article class={`education-card scroll-animation from-left ${item.delay}`}>
+          <div class="education-year">{item.year}</div>
+          <h3 class="education-title">{item.title}</h3>
+          <p class="education-school">{item.school}</p>
+          <p class="education-description">{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initializeEducationCards } from "./educationCards.ts";
+
+  initializeEducationCards();
+</script>

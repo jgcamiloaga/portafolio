@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets";
+import fotoPersonal from "../../assets/img/foto.webp";
+import "../styles/about.css";
+import {
+  DEFAULT_LOCALE,
+  getDictionary,
+  type Locale,
+} from "../i18n/index.ts";
+
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const aboutCopy = getDictionary(locale).about;
+---
+
+<section id="about" class="section fade-in-section" aria-labelledby="about-title">
+  <div class="container">
+    <h2 id="about-title" class="section-title scroll-animation from-left">
+      {aboutCopy.title}
+    </h2>
+    <div class="about-content">
+      <div class="about-text scroll-animation from-right delay-1">
+        {aboutCopy.paragraphs.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+      <div class="about-image scroll-animation zoom-in delay-2">
+        <div class="image-placeholder">
+          <Image
+            class="contenido-imagen"
+            src={fotoPersonal}
+            alt={aboutCopy.photoAlt}
+            width={400}
+            height={400}
+            densities={[1, 2, 3]}
+            format="webp"
+            quality="high"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

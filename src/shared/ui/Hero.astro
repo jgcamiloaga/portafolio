@@ -1,0 +1,72 @@
+---
+import "../styles/hero.css";
+import {
+  DEFAULT_LOCALE,
+  getDictionary,
+  type Locale,
+} from "../i18n/index.ts";
+
+export interface Props {
+  locale?: Locale;
+}
+
+interface SocialLink {
+  href: string;
+  label: string;
+  ariaLabel: string;
+  download?: boolean;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const heroCopy = getDictionary(locale).hero;
+
+const socialLinks: SocialLink[] = [
+  {
+    href: "https://www.linkedin.com/in/jgcamiloaga/",
+    label: "LinkedIn",
+    ariaLabel: heroCopy.social.linkedinAria,
+  },
+  {
+    href: "https://github.com/jgcamiloaga",
+    label: "Github",
+    ariaLabel: heroCopy.social.githubAria,
+  },
+  {
+    href: "/resources/cv/CV_JohannCamiloaga.pdf",
+    label: "CV",
+    ariaLabel: heroCopy.social.cvAria,
+    download: true,
+  },
+];
+---
+
+<section id="start" class="section fade-in-section">
+  <div class="container">
+    <p
+      class="glitch scroll-animation from-top"
+      data-text={heroCopy.greetingDataText}
+    >
+      {heroCopy.greeting}
+    </p>
+    <h1 class="name scroll-animation zoom-in delay-1">
+      Johann Camiloaga
+    </h1>
+    <p class="title scroll-animation from-bottom delay-2">
+      {heroCopy.role}
+    </p>
+    <div class="redes-links scroll-animation fade delay-3">
+      {socialLinks.map((link) => (
+        <a
+          href={link.href}
+          class="redes-link btn-link"
+          target="_blank"
+          rel="noopener"
+          aria-label={link.ariaLabel}
+          download={link.download}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

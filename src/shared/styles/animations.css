@@ -1,0 +1,331 @@
+.glitch {
+  font-size: 3rem;
+  font-weight: bold;
+  position: relative;
+  text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75),
+    -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
+    0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+  animation: glitch 500ms infinite;
+  will-change: text-shadow;
+}
+
+.scroll-animation {
+  opacity: 0;
+  transition: all 0.8s var(--ease-smooth);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s var(--ease-smooth);
+  will-change: transform, opacity;
+}
+
+.fade-in-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-animation.from-bottom {
+  transform: translateY(100px);
+}
+
+.scroll-animation.from-top {
+  transform: translateY(-100px);
+}
+
+.scroll-animation.from-left {
+  transform: translateX(-100px);
+}
+
+.scroll-animation.from-right {
+  transform: translateX(100px);
+}
+
+.scroll-animation.zoom-in {
+  transform: scale(0.5);
+}
+
+.scroll-animation.zoom-out {
+  transform: scale(1.5);
+}
+
+.scroll-animation.rotate-left {
+  transform: rotate(-90deg);
+}
+
+.scroll-animation.rotate-right {
+  transform: rotate(90deg);
+}
+
+.scroll-animation.flip-x {
+  transform: rotateX(90deg);
+}
+
+.scroll-animation.flip-y {
+  transform: rotateY(90deg);
+}
+
+.scroll-animation.fade {
+  opacity: 0;
+  transform: translateY(0);
+}
+
+.scroll-animation.bounce {
+  transform: translateY(100px);
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.scroll-animation.swing {
+  transform: rotate(-15deg);
+  transform-origin: top center;
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.scroll-animation.slide-diagonal {
+  transform: translate(-100px, 100px);
+}
+
+.scroll-animation.active {
+  opacity: 1 !important;
+  transform: translate(0) scale(1) rotate(0) rotateX(0) rotateY(0) !important;
+}
+
+.scroll-animation.exit-enabled {
+  transition: all 0.6s var(--ease-smooth);
+}
+
+.scroll-animation.exit-enabled.exit-active.from-bottom {
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+.scroll-animation.exit-enabled.exit-active.from-top {
+  opacity: 0;
+  transform: translateY(-50px);
+}
+
+.scroll-animation.exit-enabled.exit-active.from-left {
+  opacity: 0;
+  transform: translateX(-50px);
+}
+
+.scroll-animation.exit-enabled.exit-active.from-right {
+  opacity: 0;
+  transform: translateX(50px);
+}
+
+.scroll-animation.exit-enabled.exit-active.zoom-in,
+.scroll-animation.exit-enabled.exit-active.zoom-out {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.scroll-animation.exit-enabled.exit-active.fade {
+  opacity: 0;
+}
+
+.scroll-animation.delay-1 {
+  transition-delay: 0.1s;
+}
+
+.scroll-animation.delay-2 {
+  transition-delay: 0.2s;
+}
+
+.scroll-animation.delay-3 {
+  transition-delay: 0.3s;
+}
+
+.scroll-animation.delay-4 {
+  transition-delay: 0.4s;
+}
+
+.scroll-animation.delay-5 {
+  transition-delay: 0.5s;
+}
+
+.scroll-animation.delay-6 {
+  transition-delay: 0.6s;
+}
+
+.scroll-animation.delay-7 {
+  transition-delay: 0.7s;
+}
+
+.scroll-animation.delay-8 {
+  transition-delay: 0.8s;
+}
+
+.scroll-animation.duration-fast {
+  transition-duration: 0.5s;
+}
+
+.scroll-animation.duration-normal {
+  transition-duration: 0.8s;
+}
+
+.scroll-animation.duration-slow {
+  transition-duration: 1.2s;
+}
+
+.section-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-overlay);
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.section.in-view .section-background {
+  opacity: 1;
+}
+
+.particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: var(--z-overlay);
+}
+
+.particle {
+  position: absolute;
+  display: block;
+  background-color: var(--color-ink);
+  width: 8px;
+  height: 8px;
+  animation: float 15s infinite ease-in-out;
+  opacity: 0.2;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.2;
+  }
+
+  50% {
+    transform: translateY(-60px) rotate(180deg);
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: translateY(0) rotate(360deg);
+    opacity: 0.2;
+  }
+}
+
+@keyframes glitch {
+  0% {
+    text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75),
+      -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
+      0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+  }
+
+  14% {
+    text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75),
+      -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
+      0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+  }
+
+  15% {
+    text-shadow: -0.05em -0.025em 0 rgba(255, 0, 0, 0.75),
+      0.025em 0.025em 0 rgba(0, 255, 0, 0.75),
+      -0.05em -0.05em 0 rgba(0, 0, 255, 0.75);
+  }
+
+  49% {
+    text-shadow: -0.05em -0.025em 0 rgba(255, 0, 0, 0.75),
+      0.025em 0.05em 0 rgba(0, 255, 0, 0.75),
+      -0.05em -0.05em 0 rgba(0, 0, 255, 0.75);
+  }
+
+  50% {
+    text-shadow: 0.025em 0.05em 0 rgba(255, 0, 0, 0.75),
+      0.05em 0 0 rgba(0, 255, 0, 0.75), 0 -0.05em 0 rgba(0, 0, 255, 0.75);
+  }
+
+  99% {
+    text-shadow: 0.025em 0.05em 0 rgba(255, 0, 0, 0.75),
+      0.05em 0 0 rgba(0, 255, 0, 0.75), 0 -0.05em 0 rgba(0, 0, 255, 0.75);
+  }
+
+  100% {
+    text-shadow: -0.025em 0 0 rgba(255, 0, 0, 0.75),
+      -0.025em -0.025em 0 rgba(0, 255, 0, 0.75),
+      -0.025em -0.05em 0 rgba(0, 0, 255, 0.75);
+  }
+}
+
+@keyframes glitchShow {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  2% {
+    transform: translateX(3px);
+  }
+
+  4% {
+    transform: translateX(-3px);
+  }
+
+  6% {
+    transform: translateX(3px);
+  }
+
+  8% {
+    transform: translateX(0);
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes reveal {
+  0% {
+    transform: scaleX(0);
+  }
+
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes reveal-text {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (max-width: 768px) {
+  .glitch {
+    font-size: 2.2rem;
+    font-weight: 700;
+  }
+
+  .particle {
+    opacity: 0.12;
+  }
+}
+
+@media (max-width: 375px) {
+  .glitch {
+    font-size: 1.8rem;
+  }
+}

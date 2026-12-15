@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import {
+  DEFAULT_LOCALE,
+  getDictionary,
+  type Locale,
+} from '../../../shared/i18n/index.ts';
+import { AstroSkillRepository } from '../infrastructure/AstroSkillRepository';
+import './skills.css';
+
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const skillsCopy = getDictionary(locale).skills;
+
+const skillRepository = new AstroSkillRepository();
+const skills = await skillRepository.findAll();
+---
+
+<section id="skills" class="section fade-in-section" aria-labelledby="skills-title">
+  <div class="container">
+    <h2 id="skills-title" class="section-title scroll-animation from-bottom">
+      {skillsCopy.title}
+    </h2>
+    <div class="skills-grid">
+      {skills.map((skill, index) => {
+        const delay = `delay-${(index % 6) + 1}`;
+
+        return (
+          <div class={`skill-card scroll-animation from-left ${delay}`}>
+            <div class="skill-logo">
+              <Image
+                src={skill.icon}
+                alt={skill.name}
+                width={48}
+                height={48}
+                loading="lazy"
+                format="png"
+              />
+            </div>
+            <div class="skill-name">{skill.name}</div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,430 @@
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+  border: var(--border-thick);
+  padding: 2.5rem;
+  background-color: var(--color-surface);
+  position: relative;
+  box-shadow: var(--shadow-card);
+}
+
+.contact-form::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: -15px;
+  width: 30px;
+  height: 30px;
+  background-color: var(--color-ink);
+  z-index: -1;
+}
+
+.form-group {
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: var(--border-base);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  background-color: var(--color-surface);
+  cursor: text;
+  transition: all var(--transition-base);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.1);
+  transform: translateY(-3px);
+}
+
+.form-group textarea {
+  min-height: 150px;
+  resize: none;
+}
+
+.form-group label {
+  position: absolute;
+  left: 1rem;
+  top: 0.8rem;
+  transition: all var(--transition-base);
+  pointer-events: none;
+  font-weight: bold;
+  background-color: transparent;
+  padding: 0 0.3rem;
+}
+
+.form-group input:focus ~ label,
+.form-group textarea:focus ~ label,
+.form-group input:valid ~ label,
+.form-group textarea:valid ~ label,
+.form-group label.active {
+  transform: translateY(-2.2rem);
+  font-size: 0.9rem;
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+}
+
+.submit-button {
+  background-color: var(--color-ink);
+  color: var(--color-ink-inverse);
+  border: none;
+  padding: 1rem 2.5rem;
+  font-weight: bold;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  z-index: var(--z-overlay);
+}
+
+.submit-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 100%
+  );
+  transition: transform 0.6s ease;
+  z-index: -1;
+}
+
+.submit-button:hover {
+  transform: translate(-5px, -5px);
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+
+.submit-button:hover::before {
+  transform: translateX(200%);
+}
+
+.modal-confirm {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: var(--z-modal);
+  backdrop-filter: blur(5px);
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+.modal-content {
+  background: var(--color-surface);
+  padding: 3rem 2.5rem;
+  border: var(--border-thick);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  animation: modalSlideIn 0.4s var(--ease-snappy);
+}
+
+.modal-content h3 {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--color-ink);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.modal-content p {
+  font-size: 1.1rem;
+  color: var(--color-ink-secondary);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  line-height: 1;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.modal-close:hover,
+.modal-close:focus {
+  background: var(--color-ink);
+  color: var(--color-ink-inverse);
+  transform: scale(1.1);
+  outline: none;
+}
+
+@keyframes modalFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.touch-device .form-group input,
+.touch-device .form-group textarea {
+  font-size: 16px;
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+}
+
+.touch-device .submit-button {
+  padding: 1rem 0;
+  width: 100%;
+  margin-top: 0.5rem;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
+}
+
+.touch-device .form-group input:focus,
+.touch-device .form-group textarea:focus {
+  transform: none;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.touch-device .submit-button:active {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-xs);
+  background-color: var(--color-ink-secondary);
+}
+
+@media (max-width: 1024px) {
+  .modal-content {
+    padding: 2.5rem 2rem;
+    max-width: 450px;
+  }
+
+  .modal-content h3 {
+    font-size: 1.6rem;
+  }
+
+  .modal-content p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-form {
+    width: 100%;
+    max-width: 100%;
+    padding: 2rem;
+    border-width: var(--border-width-base);
+    box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.15);
+  }
+
+  .contact-form::before {
+    width: 25px;
+    height: 25px;
+    top: -12px;
+    left: -12px;
+  }
+
+  .form-group {
+    margin-bottom: 1.8rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 0.75rem 0.9rem;
+    border-width: var(--border-width-thin);
+    font-size: 16px;
+  }
+
+  .form-group label {
+    left: 0.9rem;
+    top: 0.7rem;
+    font-size: 0.95rem;
+  }
+
+  .form-group input:focus ~ label,
+  .form-group textarea:focus ~ label,
+  .form-group input:valid ~ label,
+  .form-group textarea:valid ~ label,
+  .form-group label.active {
+    transform: translateY(-2rem);
+    font-size: 0.85rem;
+  }
+
+  .form-group textarea {
+    min-height: 120px;
+  }
+
+  .submit-button {
+    padding: 0.9rem 2rem;
+    font-size: 0.95rem;
+    width: 100%;
+  }
+
+  .modal-content {
+    padding: 2rem 1.5rem;
+    max-width: 90%;
+    margin: 0 1rem;
+  }
+
+  .modal-content h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .modal-content p {
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-close {
+    top: 10px;
+    right: 15px;
+    font-size: 1.8rem;
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  .contact-form {
+    padding: 1.5rem;
+    box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.15);
+  }
+
+  .contact-form::before {
+    width: 20px;
+    height: 20px;
+    top: -10px;
+    left: -10px;
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group label {
+    left: 0.8rem;
+    top: 0.6rem;
+    font-size: 0.9rem;
+  }
+
+  .form-group input:focus ~ label,
+  .form-group textarea:focus ~ label,
+  .form-group input:valid ~ label,
+  .form-group textarea:valid ~ label,
+  .form-group label.active {
+    transform: translateY(-1.8rem);
+    font-size: 0.8rem;
+  }
+
+  .form-group textarea {
+    min-height: 100px;
+  }
+
+  .submit-button {
+    padding: 0.8rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-form {
+    padding: 1.25rem;
+    border-width: var(--border-width-thin);
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.12);
+  }
+
+  .modal-content {
+    padding: 1.5rem;
+    max-width: 95%;
+    margin: 0 0.5rem;
+  }
+
+  .modal-content h3 {
+    font-size: 1.2rem;
+  }
+
+  .modal-content p {
+    font-size: 0.9rem;
+  }
+
+  .modal-close {
+    font-size: 1.6rem;
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 400px) {
+  .contact-form {
+    padding: 1.2rem;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.1);
+  }
+
+  .contact-form::before {
+    width: 15px;
+    height: 15px;
+    top: -8px;
+    left: -8px;
+  }
+
+  .form-group {
+    margin-bottom: 1.3rem;
+  }
+
+  .form-group label {
+    left: 0.7rem;
+    top: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .form-group input:focus ~ label,
+  .form-group textarea:focus ~ label,
+  .form-group input:valid ~ label,
+  .form-group textarea:valid ~ label,
+  .form-group label.active {
+    transform: translateY(-1.6rem);
+    font-size: 0.75rem;
+  }
+
+  .form-group textarea {
+    min-height: 90px;
+  }
+
+  .submit-button {
+    padding: 0.7rem 1.2rem;
+  }
+}

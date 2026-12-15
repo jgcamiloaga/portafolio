@@ -1,17 +1,92 @@
 ---
 import '../styles/main.css';
+import {
+  DEFAULT_LOCALE,
+  getDictionary,
+  type Locale,
+} from '../shared/i18n/index.ts';
 
 export interface Props {
-  title: string;
-  description: string;
+  locale?: Locale;
+  title?: string;
+  description?: string;
 }
 
-const { title, description } = Astro.props;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const { locale = DEFAULT_LOCALE, title, description } = Astro.props;
+const seo = getDictionary(locale).seo;
+const pageTitle = title ?? seo.title;
+const pageDescription = description ?? seo.description;
+
+const siteURL = Astro.site?.toString() ?? "https://jgcamiloaga.me/";
+const canonicalURL = new URL(Astro.url.pathname, siteURL);
+const esURL = new URL("/", siteURL).toString();
+const enURL = new URL("/en/", siteURL).toString();
+const socialImageURL = new URL(seo.socialImage, siteURL).toString();
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteURL}#person`,
+      name: "Johann Camiloaga Cuenca",
+      url: siteURL,
+      image: socialImageURL,
+      jobTitle: seo.personJobTitle,
+      description: seo.personDescription,
+      address: {
+        "@type": "PostalAddress",
+        addressCountry: "PE",
+      },
+      worksFor: {
+        "@type": "Organization",
+        name: "Millennium Mobility",
+      },
+      alumniOf: {
+        "@type": "EducationalOrganization",
+        name: "Universidad Tecnológica del Perú",
+      },
+      sameAs: [
+        "https://www.linkedin.com/in/jgcamiloaga/",
+        "https://github.com/jgcamiloaga",
+      ],
+      knowsAbout: seo.knowsAbout,
+      hasCredential: {
+        "@type": "EducationalOccupationalCredential",
+        name: seo.credentialName,
+        description: seo.credentialDescription,
+      },
+      workExample: [
+        {
+          "@type": "WebSite",
+          name: "FoodLy",
+          description: seo.workExamples.foodly,
+          url: "https://github.com/LIUNKS/FoodLy",
+        },
+        {
+          "@type": "WebSite",
+          name: "NewtonsQuest",
+          description: seo.workExamples.newtonsquest,
+          url: "https://github.com/LIUNKS/NewtonsQuest",
+        },
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteURL}#website`,
+      url: siteURL,
+      name: seo.websiteName,
+      inLanguage: seo.inLanguage,
+      publisher: {
+        "@id": `${siteURL}#person`,
+      },
+    },
+  ],
+};
 ---
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -30,27 +105,34 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="apple-mobile-web-app-title" content="Johann Camiloaga" />
     
     <!-- Metadatos principales para portafolio -->
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="keywords" content="Johann Camiloaga, desarrollador frontend, React, JavaScript, CSS, HTML, portafolio web, desarrollo web, programador, UTP, portfolio developer, frontend developer Peru" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="keywords" content={seo.keywords} />
     <meta name="author" content="Johann Camiloaga" />
     <meta name="robots" content="index, follow" />
-    <meta name="language" content="Spanish" />
-    <meta name="revisit-after" content="7 days" />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang="es" href={esURL} />
+    <link rel="alternate" hreflang="en" href={enURL} />
+    <link rel="alternate" hreflang="x-default" href={esURL} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     
     <!-- Open Graph -->
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content="/social-share.webp" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:image" content={socialImageURL} />
+    <meta property="og:image:alt" content={seo.socialImageAlt} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={seo.ogLocale} />
+    <meta property="og:locale:alternate" content={seo.ogLocaleAlternate} />
+    <meta property="og:site_name" content="Johann Camiloaga" />
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="/social-share.webp" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={socialImageURL} />
+    <meta name="twitter:image:alt" content={seo.socialImageAlt} />
     
     <!-- Precargas optimizadas -->
   </head>
@@ -58,52 +140,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <slot />
     
     <!-- Schema.org JSON-LD optimizado para portafolio -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Johann Camiloaga Cuenca",
-        "url": "https://jgcamiloaga.me",
-        "image": "/social-share.webp",
-        "jobTitle": "Desarrollador Frontend",
-        "description": "Desarrollador frontend especializado en React, JavaScript y CSS. Creador de experiencias web modernas y responsivas.",
-        "address": {
-          "@type": "PostalAddress",
-          "addressCountry": "PE"
-        },
-        "alumniOf": {
-          "@type": "EducationalOrganization",
-          "name": "Universidad Tecnológica del Perú"
-        },
-        "sameAs": [
-          "https://www.linkedin.com/in/jgcamiloaga/",
-          "https://github.com/jgcamiloaga"
-        ],
-        "knowsAbout": ["HTML", "CSS", "JavaScript", "React", "Python", "Java", "MySQL", "Figma", "Tailwind", "Frontend Development", "Web Development"],
-        "hasCredential": {
-          "@type": "EducationalOccupationalCredential",
-          "name": "Desarrollador Frontend",
-          "descripción": "Especialización en desarrollo frontend moderno"
-        },
-        "workExample": [
-          {
-            "@type": "WebSite",
-            "name": "FoodLy",
-            "description": "Sistema ERP para restaurantes de comida rápida",
-            "url": "https://github.com/LIUNKS/FoodLy"
-          },
-          {
-            "@type": "WebSite", 
-            "name": "NewtonsQuest",
-            "description": "Juego educativo interactivo sobre física",
-            "url": "https://github.com/LIUNKS/NewtonsQuest"
-          }
-        ]
-      }
-    </script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </body>
 </html>
 
 <script>
-  import "../scripts/animations.js";
+  import "../shared/scripts/app.ts";
 </script>
