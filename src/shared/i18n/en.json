@@ -1,0 +1,161 @@
+{
+  "seo": {
+    "title": "Johann Camiloaga | End-to-End Software Engineer",
+    "description": "Portfolio of Johann Camiloaga, an End-to-End Software Engineer specialized in scalable architecture, Domain-Driven Design (DDD), Java, Spring Boot, Node.js, Python, TypeScript, React, and AWS.",
+    "keywords": "Johann Camiloaga, Software Engineer, End-to-End Software Engineer, Full Stack Engineer, Backend Engineer, Software Architecture, Domain-Driven Design, Java, Spring Boot, TypeScript, React, Node.js, Python, AWS, Peru",
+    "ogLocale": "en_US",
+    "ogLocaleAlternate": "es_PE",
+    "inLanguage": "en-US",
+    "socialImage": "/social-share-en.webp",
+    "socialImageAlt": "Johann Camiloaga - Software Engineer",
+    "personJobTitle": "Software Engineer",
+    "personDescription": "End-to-End Software Engineer focused on scalable architecture, Domain-Driven Design (DDD), backend services, modern web interfaces, and cloud deployment.",
+    "credentialName": "End-to-End Software Engineer",
+    "credentialDescription": "End-to-end software design and engineering from backend architecture to modern web interfaces",
+    "websiteName": "Johann Camiloaga | Software Engineer",
+    "knowsAbout": [
+      "Software Engineering",
+      "Software Architecture",
+      "Domain-Driven Design",
+      "Java",
+      "Spring Boot",
+      "TypeScript",
+      "JavaScript",
+      "React",
+      "Node.js",
+      "Express.js",
+      "Python",
+      "AWS",
+      "MySQL",
+      "HTML",
+      "CSS",
+      "Tailwind CSS",
+      "Git"
+    ],
+    "workExamples": {
+      "foodly": "ERP system for fast-food restaurants",
+      "newtonsquest": "Interactive educational physics game"
+    }
+  },
+  "nav": {
+    "ariaLabel": "Main navigation",
+    "openMenuAria": "Open navigation menu",
+    "closeMenuAria": "Close navigation menu",
+    "languageSwitcherAria": "Select language",
+    "items": {
+      "about": "ABOUT",
+      "experience": "EXPERIENCE",
+      "projects": "PROJECTS",
+      "education": "EDUCATION",
+      "skills": "SKILLS",
+      "contact": "CONTACT"
+    }
+  },
+  "hero": {
+    "greeting": "HELLO, I'M",
+    "greetingDataText": "HELLO, I'M",
+    "role": "SOFTWARE ENGINEER",
+    "social": {
+      "linkedinAria": "Johann Camiloaga's LinkedIn profile",
+      "githubAria": "Johann Camiloaga's GitHub profile",
+      "cvAria": "Download Johann Camiloaga's CV in PDF format"
+    }
+  },
+  "about": {
+    "title": "ABOUT",
+    "paragraphs": [
+      "I am a Software Engineer focused on designing and building end-to-end solutions: from scalable architecture and backend services to modern interfaces and cloud deployments.",
+      "I thrive on technical challenges and team collaboration, applying practices like Domain-Driven Design and automation to solve business problems cleanly and efficiently."
+    ],
+    "photoAlt": "Johann Camiloaga - Software Engineer"
+  },
+  "experience": {
+    "title": "EXPERIENCE",
+    "presentLabel": "Present",
+    "skillsHeading": "Skills applied:",
+    "items": {
+      "millenniumMobility": {
+        "role": "Junior Backend Analyst",
+        "description": "Multi-country ERP development unifying company and branch operations by structuring the system with Domain-Driven Design architecture."
+      },
+      "inversionesMadrisqui": {
+        "role": "Software Developer",
+        "description": "Participated in the deployment of AutoHub, consolidating a scalable architecture and improving system stability and user experience. Built Python automations and Express.js APIs to streamline workflows."
+      }
+    }
+  },
+  "projects": {
+    "title": "PROJECTS",
+    "repositoryLabel": "Repository",
+    "repositoryAriaTemplate": "View {title} source code on GitHub",
+    "items": {
+      "foodly": {
+        "title": "FoodLy",
+        "description": "Comprehensive ERP system for fast-food restaurants managing orders, inventory, and sales reports end to end.",
+        "alt": "FoodLy – ERP system for fast-food businesses"
+      },
+      "newtonsquest": {
+        "title": "NewtonsQuest",
+        "description": "Interactive educational game for kids to learn physics concepts through playful challenges and Game-Based Learning dynamics.",
+        "alt": "NewtonsQuest – Educational physics game for kids"
+      },
+      "zoonika": {
+        "title": "Zoonika",
+        "description": "Responsive veterinary clinic website where visitors can explore services and leave experience reviews to build trust with new clients.",
+        "alt": "Zoonika – Responsive veterinary landing page with customer reviews"
+      },
+      "sistema-ventas": {
+        "title": "Sales System",
+        "description": "Desktop application for hardware stores to manage inventory, sales, and revenue analytics effortlessly.",
+        "alt": "Sales System – Desktop application for hardware stores"
+      }
+    }
+  },
+  "education": {
+    "title": "EDUCATION",
+    "items": {
+      "utp": {
+        "title": "Systems Engineering",
+        "school": "Universidad Tecnológica del Perú",
+        "description": "Focus on web and mobile application development, participating in technological innovation projects."
+      },
+      "alura": {
+        "title": "Back-End Development",
+        "school": "Alura Latam",
+        "description": "Certification in modern Back-End technologies including Java, Spring Boot, and relational databases."
+      }
+    }
+  },
+  "skills": {
+    "title": "SKILLS"
+  },
+  "contact": {
+    "title": "CONTACT",
+    "formAriaLabel": "Contact form",
+    "fields": {
+      "name": "NAME",
+      "email": "EMAIL",
+      "message": "MESSAGE"
+    },
+    "submitLabel": "SEND",
+    "modal": {
+      "closeAria": "Close dialog",
+      "heading": "Thank you for your message!",
+      "body": "I'll get back to you soon."
+    },
+    "errors": {
+      "nameRequired": "Please enter your name.",
+      "emailInvalid": "Please enter a valid email address.",
+      "messageRequired": "Please enter a message.",
+      "invalidForm": "Please check the form fields.",
+      "sendError": "There was a problem sending the form. Please try again."
+    }
+  },
+  "footer": {
+    "madeBy": "Built by",
+    "githubAria": "View Johann Camiloaga's full profile on GitHub"
+  },
+  "common": {
+    "scrollToTopAria": "Back to top"
+  }
+}

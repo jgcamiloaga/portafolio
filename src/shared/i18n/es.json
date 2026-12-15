@@ -1,0 +1,161 @@
+{
+  "seo": {
+    "title": "Johann Camiloaga | Ingeniero de Software End-to-End",
+    "description": "Portafolio profesional de Johann Camiloaga, Ingeniero de Software end-to-end especializado en arquitectura escalable, Domain-Driven Design (DDD), Java, Spring Boot, Node.js, Python, TypeScript, React y AWS.",
+    "keywords": "Johann Camiloaga, Ingeniero de Software, Software Engineer, Full Stack, End-to-End, Backend, Arquitectura de Software, Domain-Driven Design, Java, Spring Boot, TypeScript, React, Node.js, Python, AWS, UTP, Perú",
+    "ogLocale": "es_PE",
+    "ogLocaleAlternate": "en_US",
+    "inLanguage": "es-PE",
+    "socialImage": "/social-share.webp",
+    "socialImageAlt": "Johann Camiloaga - Ingeniero de Software",
+    "personJobTitle": "Ingeniero de Software",
+    "personDescription": "Ingeniero de Software end-to-end especializado en arquitectura escalable, Domain-Driven Design (DDD), desarrollo backend, frontend moderno y despliegue en la nube.",
+    "credentialName": "Ingeniero de Software End-to-End",
+    "credentialDescription": "Diseño y desarrollo integral de soluciones de software desde backend y arquitectura hasta interfaces web modernas",
+    "websiteName": "Johann Camiloaga | Ingeniero de Software",
+    "knowsAbout": [
+      "Ingeniería de Software",
+      "Arquitectura de Software",
+      "Domain-Driven Design",
+      "Java",
+      "Spring Boot",
+      "TypeScript",
+      "JavaScript",
+      "React",
+      "Node.js",
+      "Express.js",
+      "Python",
+      "AWS",
+      "MySQL",
+      "HTML",
+      "CSS",
+      "Tailwind CSS",
+      "Git"
+    ],
+    "workExamples": {
+      "foodly": "Sistema ERP para restaurantes de comida rápida",
+      "newtonsquest": "Juego educativo interactivo sobre física"
+    }
+  },
+  "nav": {
+    "ariaLabel": "Navegación principal",
+    "openMenuAria": "Abrir menú de navegación",
+    "closeMenuAria": "Cerrar menú de navegación",
+    "languageSwitcherAria": "Seleccionar idioma",
+    "items": {
+      "about": "SOBRE MI",
+      "experience": "EXPERIENCIA",
+      "projects": "PROYECTOS",
+      "education": "EDUCACION",
+      "skills": "SKILLS",
+      "contact": "CONTACTO"
+    }
+  },
+  "hero": {
+    "greeting": "HOLA, YO SOY",
+    "greetingDataText": "HOLA, YO SOY",
+    "role": "INGENIERO DE SOFTWARE",
+    "social": {
+      "linkedinAria": "Perfil de LinkedIn de Johann Camiloaga",
+      "githubAria": "Perfil de GitHub de Johann Camiloaga",
+      "cvAria": "Descargar CV de Johann Camiloaga en formato PDF"
+    }
+  },
+  "about": {
+    "title": "SOBRE MI",
+    "paragraphs": [
+      "Soy Ingeniero de Software enfocado en diseñar y construir soluciones end-to-end: desde la arquitectura y servicios backend escalables hasta interfaces modernas y despliegues en la nube.",
+      "Disfruto los retos técnicos y el trabajo en equipo, aplicando buenas prácticas como Domain-Driven Design y automatización para resolver problemas de negocio de forma limpia y eficiente."
+    ],
+    "photoAlt": "Johann Camiloaga - Ingeniero de Software"
+  },
+  "experience": {
+    "title": "EXPERIENCIA",
+    "presentLabel": "Presente",
+    "skillsHeading": "Habilidades aplicadas:",
+    "items": {
+      "millenniumMobility": {
+        "role": "Analista Backend Junior",
+        "description": "El desarrollo de ERP multipaís unifica la información de la empresa y sedes estructurando el sistema mediante la arquitectura de Domain-Driven Design."
+      },
+      "inversionesMadrisqui": {
+        "role": "Desarrollador de Software",
+        "description": "Participé en el despliegue de AutoHub, consolidando una arquitectura escalable y mejorando la estabilidad y experiencia del usuario. Además, desarrollé automatizaciones en Python y APIs con Express.js para optimizar procesos."
+      }
+    }
+  },
+  "projects": {
+    "title": "PROYECTOS",
+    "repositoryLabel": "Repositorio",
+    "repositoryAriaTemplate": "Ver código fuente de {title} en GitHub",
+    "items": {
+      "foodly": {
+        "title": "FoodLy",
+        "description": "Sistema ERP para restaurantes de comida rápida que gestiona pedidos, inventario y reportes de ventas de forma integral.",
+        "alt": "FoodLy – Sistema ERP para negocios de comida rápida"
+      },
+      "newtonsquest": {
+        "title": "NewtonsQuest",
+        "description": "Juego educativo interactivo dirigido a niños, donde se aprenden conceptos de física a través de retos y dinámicas lúdicas, utilizando el enfoque de Aprendizaje Basado en Juegos (ABJ).",
+        "alt": "NewtonsQuest – Juego educativo sobre física para niños"
+      },
+      "zoonika": {
+        "title": "Zoonika",
+        "description": "Página web responsiva para una veterinaria, donde los usuarios pueden conocer los servicios ofrecidos y dejar reseñas sobre su experiencia, mejorando la confianza de nuevos clientes.",
+        "alt": "Zoonika – Landing page para veterinaria con comentarios de clientes"
+      },
+      "sistema-ventas": {
+        "title": "Sistema de Ventas",
+        "description": "App de escritorio para ferreterías: gestiona inventario, ventas y análisis de ingresos fácilmente.",
+        "alt": "Sistema de Ventas – Aplicación de escritorio para ferretería"
+      }
+    }
+  },
+  "education": {
+    "title": "EDUCACIÓN",
+    "items": {
+      "utp": {
+        "title": "Ingeniería de Sistemas",
+        "school": "Universidad Tecnológica del Perú",
+        "description": "Especialización en desarrollo web y aplicaciones móviles. Participación en proyectos de innovación tecnológica."
+      },
+      "alura": {
+        "title": "Desarrollo Back-End",
+        "school": "Alura Latam",
+        "description": "Certificación en tecnologías Back-End modernas incluyendo Java, Spring Boot y bases de datos."
+      }
+    }
+  },
+  "skills": {
+    "title": "SKILLS"
+  },
+  "contact": {
+    "title": "CONTACTO",
+    "formAriaLabel": "Formulario de contacto",
+    "fields": {
+      "name": "NOMBRE",
+      "email": "EMAIL",
+      "message": "MENSAJE"
+    },
+    "submitLabel": "ENVIAR",
+    "modal": {
+      "closeAria": "Cerrar ventana",
+      "heading": "¡Gracias por tu mensaje!",
+      "body": "Te responderé pronto."
+    },
+    "errors": {
+      "nameRequired": "Por favor, ingresa tu nombre.",
+      "emailInvalid": "Por favor, ingresa un correo electrónico válido.",
+      "messageRequired": "Por favor, ingresa un mensaje.",
+      "invalidForm": "Por favor, verifica los campos del formulario.",
+      "sendError": "Hubo un problema al enviar el formulario. Intenta nuevamente."
+    }
+  },
+  "footer": {
+    "madeBy": "Hecho por",
+    "githubAria": "Ver perfil completo de Johann Camiloaga en GitHub"
+  },
+  "common": {
+    "scrollToTopAria": "Volver arriba"
+  }
+}
