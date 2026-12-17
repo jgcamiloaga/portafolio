@@ -1,4 +1,34 @@
+const LANG_SCROLL_STORAGE_KEY = "portfolio_lang_scroll";
+
+export function restoreLanguageSwitchScroll(): boolean {
+  try {
+    const rawValue = sessionStorage.getItem(LANG_SCROLL_STORAGE_KEY);
+    if (rawValue === null) return false;
+    sessionStorage.removeItem(LANG_SCROLL_STORAGE_KEY);
+
+    const savedY = Number(rawValue);
+    if (!Number.isFinite(savedY) || savedY < 0) return false;
+
+    window.scrollTo({ top: savedY, behavior: "instant" });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function initializeNavigation(): void {
+  const langLinks = document.querySelectorAll<HTMLAnchorElement>(".lang-link");
+  langLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      if (link.classList.contains("active")) return;
+      try {
+        sessionStorage.setItem(LANG_SCROLL_STORAGE_KEY, String(window.scrollY));
+      } catch {
+        // Ignore storage errors in restricted contexts
+      }
+    });
+  });
+
   const menuToggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
   const navLinks = document.querySelector<HTMLElement>(".nav-links");
   const navLinksItems =
@@ -102,10 +132,6 @@ export function initializeNavigation(): void {
         toggleMenu();
       }
     });
-
-    link.style.opacity = "0";
-    link.style.transform = "translateY(-20px)";
-    link.style.transition = "all 0.5s ease";
   });
 
   navOverlay.addEventListener("click", toggleMenu);
@@ -115,10 +141,6 @@ export function initializeNavigation(): void {
       toggleMenu();
     }
   });
-
-  setTimeout(() => {
-    animateSequentially(navLinksItems);
-  }, 1000);
 
   initializeActiveSection(navLinksItems);
 }
@@ -148,17 +170,5 @@ function initializeActiveSection(
         link.setAttribute("aria-current", "page");
       }
     });
-  });
-}
-
-function animateSequentially(
-  elements: NodeListOf<HTMLAnchorElement>,
-  delayBetween = 200,
-): void {
-  elements.forEach((element, index) => {
-    setTimeout(() => {
-      element.style.opacity = "1";
-      element.style.transform = "translateY(0)";
-    }, index * delayBetween);
   });
 }

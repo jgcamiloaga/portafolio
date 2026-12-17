@@ -135,6 +135,13 @@ const jsonLd = {
     <meta name="twitter:image:alt" content={seo.socialImageAlt} />
     
     <!-- Precargas optimizadas -->
+    <script is:inline>
+      try {
+        if (sessionStorage.getItem("portfolio_lang_scroll") !== null) {
+          document.documentElement.classList.add("lang-switch-restore");
+        }
+      } catch {}
+    </script>
   </head>
   <body>
     <slot />

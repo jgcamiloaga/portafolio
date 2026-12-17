@@ -5,10 +5,7 @@
   background-color: var(--color-surface);
   border-bottom: var(--border-thick);
   z-index: var(--z-nav);
-  opacity: 0;
-  transform: translateY(-100%);
-  animation: navSlideDown 0.8s var(--ease-snappy) forwards;
-  animation-delay: 0.2s;
+  animation: navSlideDown 0.5s var(--ease-snappy) backwards;
 }
 
 @keyframes navSlideDown {
@@ -48,6 +45,7 @@
   border: 2px solid var(--color-border);
   background-color: var(--color-surface);
   box-shadow: 3px 3px 0 var(--color-ink);
+  animation: navLinkFadeIn 0.4s var(--ease-snappy) 0.5s backwards;
 }
 
 .lang-link {
@@ -77,10 +75,7 @@
   font-size: 1.5rem;
   font-weight: bold;
   line-height: 1;
-  opacity: 0;
-  transform: scale(0.8);
-  animation: logoFadeIn 0.6s var(--ease-snappy) forwards;
-  animation-delay: 0.6s;
+  animation: logoFadeIn 0.4s var(--ease-snappy) 0.15s backwards;
 }
 
 @keyframes logoFadeIn {
@@ -107,28 +102,26 @@
   border: var(--border-width-base) solid transparent;
   transition: all var(--transition-base);
   cursor: pointer;
-  opacity: 0;
-  transform: translateY(-20px);
-  animation: navLinkFadeIn 0.6s var(--ease-snappy) forwards;
+  animation: navLinkFadeIn 0.4s var(--ease-snappy) backwards;
 }
 
 .nav-link:nth-child(1) {
-  animation-delay: 0.8s;
+  animation-delay: 0.2s;
 }
 .nav-link:nth-child(2) {
-  animation-delay: 0.9s;
+  animation-delay: 0.25s;
 }
 .nav-link:nth-child(3) {
-  animation-delay: 1s;
+  animation-delay: 0.3s;
 }
 .nav-link:nth-child(4) {
-  animation-delay: 1.1s;
+  animation-delay: 0.35s;
 }
 .nav-link:nth-child(5) {
-  animation-delay: 1.2s;
+  animation-delay: 0.4s;
 }
 .nav-link:nth-child(6) {
-  animation-delay: 1.3s;
+  animation-delay: 0.45s;
 }
 
 @keyframes navLinkFadeIn {
@@ -162,10 +155,7 @@
   border: none;
   padding: 0.5rem;
   cursor: pointer;
-  opacity: 0;
-  transform: rotate(-90deg) scale(0.8);
-  animation: hamburgerFadeIn 0.6s var(--ease-snappy) forwards;
-  animation-delay: 0.6s;
+  animation: hamburgerFadeIn 0.4s var(--ease-snappy) 0.2s backwards;
 }
 
 @keyframes hamburgerFadeIn {
@@ -424,4 +414,12 @@
     transform: translateX(-2px) translateY(-2px);
     box-shadow: var(--shadow-sm);
   }
+}
+
+html.lang-switch-restore .nav,
+html.lang-switch-restore .logo,
+html.lang-switch-restore .nav-link,
+html.lang-switch-restore .lang-switcher,
+html.lang-switch-restore .menu-toggle {
+  animation: none !important;
 }

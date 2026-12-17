@@ -329,3 +329,8 @@
     font-size: 1.8rem;
   }
 }
+
+html.lang-switch-restore .fade-in-section,
+html.lang-switch-restore .scroll-animation {
+  transition: none !important;
+}
