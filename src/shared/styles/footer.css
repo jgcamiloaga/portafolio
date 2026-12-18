@@ -59,7 +59,7 @@
 
 @media (max-width: 480px) {
   .footer {
-    padding: 1.5rem;
+    padding: 1.5rem 1.5rem 4.25rem;
     font-size: 0.9rem;
   }
 }

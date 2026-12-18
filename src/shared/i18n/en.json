@@ -58,7 +58,8 @@
     "social": {
       "linkedinAria": "Johann Camiloaga's LinkedIn profile",
       "githubAria": "Johann Camiloaga's GitHub profile",
-      "cvAria": "Download Johann Camiloaga's CV in PDF format"
+      "cvAria": "Download Johann Camiloaga's CV in PDF format",
+      "cvPath": "/resources/cv/CV_JohannCamiloaga.pdf"
     }
   },
   "about": {
